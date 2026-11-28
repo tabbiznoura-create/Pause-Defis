@@ -9,4 +9,162 @@ let articles = [
   { id: 8, titre: "Bague saphir", categorie: "bague", prix: 6100, stock: 0, date: "2026-11-10" },
   { id: 9, titre: "Collier main de Fatma", categorie: "collier", prix: 980, stock: 7, date: "2026-08-05" },
   { id: 10, titre: "Créoles argent", categorie: "boucles", prix: 720, stock: 9, date: "2026-10-18" }
-];
+]; 
+
+
+function appliquerFiltres(items, options) {
+  let resultat = items.filter(article =>
+  article.titre.toLowerCase().includes(options.q.toLowerCase())
+  &&
+  (options.categorie === "toutes" || article.categorie === options.categorie)
+  )
+if (options.tri === "prix-asc"){
+  resultat = [...resultat].sort((a, b) => 
+    a.prix - b.prix)
+} else if (options.tri === "prix-desc") {
+  resultat = [...resultat].sort((a, b) => 
+  b.prix - a.prix)
+} else if (options.tri === "titre") { 
+  resultat = [...resultat].sort((a, b) =>
+  a.titre.localeCompare(b.titre))
+}
+return resultat
+}
+// console.table(appliquerFiltres(articles, { q: "bague"}));
+// console.table(appliquerFiltres(articles, {
+//   q: "argent",
+//   categorie: "bracelet",
+//   tri: "prix-desc"
+//   tri: "prix-asc"
+//   tri: "titre"
+// }).map(article => ({titre: article.titre, 
+//   prix: article.prix
+// }))
+// );
+
+
+const liste = document.querySelector("#liste")
+
+function render(articlesAffiches) {
+  liste.textContent = "";
+  articlesAffiches.forEach(function(article) {
+    const li = document.createElement("li");
+    li.textContent = `${article.titre} - ${article.categorie} - ${article.prix} DH ` +
+    (article.stock === 0 ? "Rupture" : `Stock : ${article.stock}`)
+    
+    const bouton = document.createElement("button")
+    bouton.textContent = "Supprimer"
+
+    bouton.dataset.id = article.id;
+
+    bouton.addEventListener("click", function(){
+      const id = Number(bouton.dataset.id);
+
+      const index = articles.findIndex(function(article) {
+        return article.id === id;
+      })
+
+      if (index !== -1);
+      articles.splice(index, 1)
+      render(articles);
+    })
+
+    liste.appendChild(li);
+    li.appendChild(bouton)
+  })
+  const compteur = document.querySelector("#compteur")
+    compteur.textContent = `Nombre d'articles : ${articlesAffiches.length}`
+
+  const valeurStock = document.querySelector("#valeur-stock")
+
+    const totalStock = articlesAffiches.reduce((total, article) => {
+      return total + (article.prix * article.stock)
+      }, 0)
+
+      valeurStock.textContent = `Valeur du stock : ${totalStock} dh`
+}
+render(articles);
+// render(appliquerFiltres(articles, {
+//   q : "",
+//   categorie: "bague",
+//   tri: "titre"
+// }))
+
+
+const recherche = document.querySelector("#recherche")
+const categorie = document.querySelector("#categorie")
+const tri = document.querySelector("#tri")
+const reinitialiser = document.querySelector("#reinitialiser")
+
+
+function mettreAjour() {
+ const articlesFiltres = appliquerFiltres(articles, {
+  q : recherche.value,
+  categorie: categorie.value,
+  tri: tri.value
+
+ })
+
+ if(articlesFiltres.length === 0) {
+  liste.textContent = "Aucun article";
+ } else {
+  render(articlesFiltres)
+ }
+}
+recherche.addEventListener("input", mettreAjour)
+categorie.addEventListener("change", mettreAjour)
+tri.addEventListener("change", mettreAjour)
+reinitialiser.addEventListener("click", function() {
+  recherche.value = "";
+  categorie.value ="toutes";
+  tri.value = "prix-asc"
+mettreAjour()
+}
+)
+
+const titreForm = document.querySelector("#titreForm")
+const erreurTitre = document.querySelector("#erreur-text")
+
+const categorieForm = document.querySelector("#categorieForm")
+
+const prixForm = document.querySelector("#prixForm")
+const erreurPrix = document.querySelector("#erreur-prix")
+
+
+const stockForm = document.querySelector("#stockForm")
+
+
+
+const buttonForm = document.querySelector("#ajouter")
+
+
+
+
+buttonForm.addEventListener("submit", function(e){
+  e.preventDefault()
+  const valeurTitreForm = titreForm.value.trim()
+  const valeurPrix = Number(prixForm.value)
+  if (valeurTitreForm.length < 3 || valeurTitreForm.length > 80) {
+    erreurTitre.textContent = "Le titre doit contenir entre 3 et 80 caractères."
+    return
+
+  }else if  (prix.value.trim() === "" || valeurPrix < 0) {
+    erreurPrix.textContent = "Le titre doit étre supérieur à 0"
+    return 
+
+  }else {
+    erreurTitre.textContent = ""
+    erreurPrix.textContent = ""
+  }
+  const nouvelArticle = {
+id: Date.now(), 
+titre: titreForm.value.trim(), 
+categorie: categorieForm.value, 
+prix: Number(prixForm.value), 
+stock: stockForm.value, 
+date: new date().toLocalDateString("fr-FR") 
+};
+
+articles.push(nouvelArticle)
+mettreAjour()
+})
