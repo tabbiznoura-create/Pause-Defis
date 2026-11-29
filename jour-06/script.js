@@ -12,8 +12,8 @@ let articles = [
 ]; 
 
 
-function appliquerFiltres(items, options) {
-  let resultat = items.filter(article =>
+function appliquerFiltres(articles, options) {
+  let resultat = articles.filter(article =>
   article.titre.toLowerCase().includes(options.q.toLowerCase())
   &&
   (options.categorie === "toutes" || article.categorie === options.categorie)
@@ -24,9 +24,6 @@ if (options.tri === "prix-asc"){
 } else if (options.tri === "prix-desc") {
   resultat = [...resultat].sort((a, b) => 
   b.prix - a.prix)
-} else if (options.tri === "titre") { 
-  resultat = [...resultat].sort((a, b) =>
-  a.titre.localeCompare(b.titre))
 }
 return resultat
 }
@@ -76,22 +73,18 @@ bouton.dataset.id = article.id;
 render(articles);
 
 
+
+
 liste.addEventListener("click", function(event){
       if (event.target.tagName === "BUTTON" && 
         event.target.textContent === "Supprimer") {
 
           const id = Number(event.target.dataset.id)
 
-          console.log("Après :", articles.length);
-console.log(articles);
-
           articles = articles.filter(function(article) {
             return article.id !== id
           })
 
-
-console.log("Après :", articles.length);
-console.log(articles);
           mettreAjour();
         }
     })
