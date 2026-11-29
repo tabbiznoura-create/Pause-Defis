@@ -19,8 +19,7 @@
         <input type="text" id="recherche" placeholder="Rechercher un article...">
 
         <select id="categorie">
-            <option value="categorie">Categorie</option>
-            <option value="toutes">toutes</option>
+            <option value="toutes">toutes les Categories</option>
             <option value="bague">bague</option>
             <option value="collier">Collier</option>
             <option value="bracelet">Bracelet</option>
@@ -41,45 +40,43 @@
         <label for="titreForm">Titre</label>
         <input 
         type="text" 
-        id="titre"
+        id="titreForm"
         placeholder="Entrez le titre"
         > 
-        <small id="erreur-titre"></small>
+        <small id="erreur-titre" class="erreur"></small>
     </div>
 
     <div>
         <label for="categorieForm">Catégorie</label>
         <select id="categorieForm" required>
-            <option value="categorie" >Categorie</option>
-            <option value="toutes">toutes</option>
+            <option value="toutes">toutes les Categories</option>
             <option value="bague">bague</option>
             <option value="collier">Collier</option>
             <option value="bracelet">Bracelet</option>
             <option value="boucles">Boucles</option>
         </select>
-        <small id="erreur-categorie"></small>
+        <small id="erreur-categorie" class="erreur" ></small>
     </div>
 
     <div>
         <label for="prixForm">Prix</label>
-        <input type="text"
-        id="prix"
+        <input type="number"
+        id="prixForm"
         placeholder="Entrer le prix"
         >DH
 
-        <small id="erreur-prix"></small>
+        <small id="erreur-prix" class="erreur"></small>
     </div>
 
     <div>
 
         <label for="stockForm">Stock</label>
-        <input type="text"
-        id="stock"
+        <input type="number"
+        id="stockForm"
         placeholder="Entrer le stock"
         >
     </div>
-        <button type="submit" id="ajouter">Ajouter</button>
-        
+        <button type="submit" id="ajouter">Ajouter</button> 
     </form>
 
 

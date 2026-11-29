@@ -53,24 +53,14 @@ function render(articlesAffiches) {
     (article.stock === 0 ? "Rupture" : `Stock : ${article.stock}`)
     
     const bouton = document.createElement("button")
-    bouton.textContent = "Supprimer"
+    
+bouton.type = "button";
+bouton.textContent = "Supprimer";
+bouton.dataset.id = article.id;
 
-    bouton.dataset.id = article.id;
-
-    bouton.addEventListener("click", function(){
-      const id = Number(bouton.dataset.id);
-
-      const index = articles.findIndex(function(article) {
-        return article.id === id;
-      })
-
-      if (index !== -1);
-      articles.splice(index, 1)
-      render(articles);
-    })
-
+    li.appendChild(bouton);
     liste.appendChild(li);
-    li.appendChild(bouton)
+
   })
   const compteur = document.querySelector("#compteur")
     compteur.textContent = `Nombre d'articles : ${articlesAffiches.length}`
@@ -84,6 +74,28 @@ function render(articlesAffiches) {
       valeurStock.textContent = `Valeur du stock : ${totalStock} dh`
 }
 render(articles);
+
+
+liste.addEventListener("click", function(event){
+      if (event.target.tagName === "BUTTON" && 
+        event.target.textContent === "Supprimer") {
+
+          const id = Number(event.target.dataset.id)
+
+          console.log("Après :", articles.length);
+console.log(articles);
+
+          articles = articles.filter(function(article) {
+            return article.id !== id
+          })
+
+
+console.log("Après :", articles.length);
+console.log(articles);
+          mettreAjour();
+        }
+    })
+
 // render(appliquerFiltres(articles, {
 //   q : "",
 //   categorie: "bague",
@@ -123,7 +135,7 @@ mettreAjour()
 )
 
 const titreForm = document.querySelector("#titreForm")
-const erreurTitre = document.querySelector("#erreur-text")
+const erreurTitre = document.querySelector("#erreur-titre")
 
 const categorieForm = document.querySelector("#categorieForm")
 
@@ -138,9 +150,9 @@ const stockForm = document.querySelector("#stockForm")
 const buttonForm = document.querySelector("#ajouter")
 
 
+const formulaire = document.querySelector("#form-article")
 
-
-buttonForm.addEventListener("submit", function(e){
+formulaire.addEventListener("submit", function(e){
   e.preventDefault()
   const valeurTitreForm = titreForm.value.trim()
   const valeurPrix = Number(prixForm.value)
@@ -148,8 +160,8 @@ buttonForm.addEventListener("submit", function(e){
     erreurTitre.textContent = "Le titre doit contenir entre 3 et 80 caractères."
     return
 
-  }else if  (prix.value.trim() === "" || valeurPrix < 0) {
-    erreurPrix.textContent = "Le titre doit étre supérieur à 0"
+  }else if  (prixForm.value.trim() === "" || valeurPrix <= 0) {
+    erreurPrix.textContent = "Le prix doit étre supérieur à 0"
     return 
 
   }else {
@@ -161,10 +173,11 @@ id: Date.now(),
 titre: titreForm.value.trim(), 
 categorie: categorieForm.value, 
 prix: Number(prixForm.value), 
-stock: stockForm.value, 
-date: new date().toLocalDateString("fr-FR") 
+stock: Number(stockForm.value), 
+date: new Date().toISOString().split("T")[0]
 };
 
 articles.push(nouvelArticle)
 mettreAjour()
+formulaire.reset();
 })
